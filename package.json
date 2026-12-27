@@ -1,7 +1,7 @@
 {
-  "name": "nombres-gastados",
+  "name": "claudeidea",
   "version": "1.0.0",
-  "description": "Una isla donde la lluvia gasta los montes y la gente gasta las palabras",
+  "description": "Una isla donde se gastan los nombres y una playa donde nacen",
   "type": "module",
   "private": true,
   "scripts": {

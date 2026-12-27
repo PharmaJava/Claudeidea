@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Un idioma de dos</title>
+<meta name="claude:search" content="Playa ilustrada donde dos criaturas que no comparten ningún idioma inventan uno dibujando señas en la arena. Se puede mirar o sentarse en el sitio de una y dibujar para entenderse con la otra. Juego tranquilo de comunicación y dibujo, simulación de cómo nace un lenguaje, con diccionario propio y aprendizaje en el navegador.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-hora="0">
+<svg id="fondo" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  <rect class="cielo" width="1600" height="1000"/>
+  <circle class="sol" cx="1010" cy="120" r="62"/>
+  <g class="nube"><path d="M300 118c0-26 36-34 50-16 10-30 62-28 68 6 26-6 44 24 24 40H318c-22 0-30-22-18-30z"/><path d="M1210 72c0-18 26-24 36-11 8-22 46-20 50 5 20-4 32 18 18 30h-92c-16 0-22-17-12-24z"/></g>
+  <path class="isla" d="M150 205c40-60 96-74 140-40 34-34 92-20 130 40z"/><path class="isla2" d="M1330 205c26-34 62-44 96-20 30-16 66-6 90 20z"/>
+  <path class="mar" d="M0 200h1600v260H0z"/>
+  <path class="mar2" d="M0 250q50-14 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0v200H0z"/>
+  <path class="espuma" d="M0 316q80-26 160-4t170-6 160 8 170-10 150 8 170-6 160 6 170-8 150 6 140-2v700H0z"/>
+  <path class="mojada" d="M0 332q80-26 160-4t170-6 160 8 170-10 150 8 170-6 160 6 170-8 150 6 140-2v700H0z"/>
+  <path class="arena" d="M0 392q130-30 270-8t290-10 280 12 270-12 260 10 230-6v640H0z"/>
+  <g class="piedras"><path d="M70 470c10-44 84-60 118-18 26-8 50 12 46 34H60z"/><path d="M1420 455c8-34 66-46 94-12 34-4 48 22 40 38h-142z"/></g>
+  <g class="luz"><path d="M88 462c14-26 56-34 80-14-26-2-52 2-80 14z"/><path d="M1434 446c12-20 44-26 62-10-20-1-40 2-62 10z"/></g>
+</svg>
+<div id="mundo" aria-hidden="true"></div>
+<main>
+  <header>
+    <h1>Un idioma de dos</h1>
+    <div><button id="sonido" aria-pressed="false">Sonido</button><button id="saber">Qué es esto</button></div>
+  </header>
+  <section id="escena">
+    <div id="lejos" class="criatura"></div>
+    <div id="cosas" role="group" aria-label="Cosas en la playa"></div>
+  </section>
+  <section id="arenal" aria-label="Arena para dibujar">
+    <div id="dicho"><div id="deseo"></div><p id="texto" role="status"></p></div>
+    <canvas id="pizarra" tabindex="0" role="img" aria-label="La arena. Dibuja aquí con el ratón o el dedo, o pulsa una de las señas de abajo."></canvas>
+  </section>
+  <section id="orilla">
+    <div id="cerca" class="criatura" aria-hidden="true"></div>
+    <div id="mandos">
+      <button id="listo" class="fuerte" hidden>Ya está</button>
+      <button id="borrar" hidden>Borrar</button>
+      <button id="cuenta" hidden>Que diga algo</button>
+      <button id="sentarse" class="fuerte">Sentarme yo</button>
+    </div>
+    <div id="diccionario"><p id="cuentas"></p><ul id="senas" aria-label="Señas que ya tienen"></ul></div>
+  </section>
+</main>
+<svg id="canas" aria-hidden="true"><path id="cana-lejos"/><path id="cana-cerca"/></svg>
+<dialog id="carta">
+  <h2 tabindex="-1" autofocus>Qué es esto</h2>
+  <p>Dos criaturas que no comparten ningún idioma. Una quiere algo, lo dibuja en la arena, y la otra intenta adivinar. Yo elijo qué hay cada vez en la playa, pero no qué palabras usan: con dos desconocidas nuevas, el idioma sale distinto.</p>
+  <p>Cada una tiene su propia cabeza y no ve la de la otra. Ante una seña nueva reparte sus dudas entre todo lo que podría significar, y las corrige con cada acierto y cada malentendido. Las orejas y los ojos muestran esa duda, no están animados al tuntún. Abajo ves lo que cada una cree que significa cada seña. A veces no creen lo mismo.</p>
+  <p>Reconocen algunos parecidos: que un garabato recuerda a un pez, o que tres palitos son tres. Los colores se los tienen que inventar, porque nada se parece a «azul».</p>
+  <p>Puedes sentarte en el sitio de la más cercana. La otra se acordará de lo que ya sabe, y tú tendrás que aprenderlo mirando o proponer tus propias señas.</p>
+  <h3>Por qué lo hice</h3>
+  <p>Me dieron un sitio vacío y total libertad. Pensé en qué momento me gusta más de todos, y es este: cuando dos que no se entendían empiezan a entenderse. Quise hacer un lugar donde solo pasara eso.</p>
+  <p class="notas">Las ideas vienen de gente que lo ha estudiado: David Lewis (juegos de señales), Ellen Markman (los niños suponen que cada cosa tiene un solo nombre), Bruno Galantucci (parejas que inventan señales), y Simon Garrod y sus colegas (los dibujos se van simplificando cuando dos se entienden). Ninguna criatura usa un modelo de lenguaje.</p>
+  <div class="botones"><button id="cerrar" class="fuerte">Volver a la playa</button><button id="nueva">Empezar con dos desconocidas</button></div>
+</dialog>
+<script type="module" src="juego.js"></script>
+</body>
+</html>
