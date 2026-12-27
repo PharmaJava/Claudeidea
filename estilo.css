@@ -1,0 +1,78 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a21);--ink:light-dark(#12232b,#e9f1f2);--suave:light-dark(#51646d,#a2b6be);--raya:light-dark(#d5dee1,#27404b);--mar:#1a5f7c;--rojo:light-dark(#c4241a,#ff7a68);--campo:light-dark(#f3d560,#f3d560)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.nombre{font-family:Alegreya,Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,3vw,42px);font-weight:800}h2{font-size:30px;font-weight:800}
+p{margin:0;max-width:66ch}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:4px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f3d560;outline-offset:2px;box-shadow:0 0 0 2px #12232b}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,430px);height:100vh;height:100dvh;min-height:560px}
+#atlas{position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--mar);overflow:hidden}
+canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:pan-y}
+#lenguas{position:absolute;left:16px;top:14px;color:#fff;font-size:15px;display:grid;gap:4px;pointer-events:none}
+#lenguas span{display:flex;gap:8px;align-items:center;background:#1a5f7ccc;padding:1px 8px 1px 4px;border-radius:3px;width:fit-content}
+#lenguas i{width:18px;height:18px;border-radius:50%;border:2px solid #fff}
+#zoom{position:absolute;right:16px;top:14px;display:grid;gap:6px}
+#zoom button{width:44px;background:#fff;color:#12232b;border:0;font-size:24px;line-height:1}
+#aviso{position:absolute;inset:auto 0 100px;margin:auto;text-align:center;color:#fff;font:italic 500 24px Alegreya,Georgia,serif;max-width:none;text-shadow:0 1px 4px #0b3547}
+#tiempo{margin:0 16px 16px;display:grid;grid-template-columns:52px auto minmax(0,1fr);gap:14px;align-items:center;background:#fff;color:#12232b;padding:8px 18px 8px 8px;border-radius:6px}
+#play{width:52px;height:52px;background:#d42a1f;border:0;border-radius:4px;display:grid;place-items:center}
+#play svg{width:26px;fill:#fff}
+#ano{font:800 24px Alegreya,Georgia,serif;font-variant-numeric:tabular-nums lining-nums;width:5.2em}
+#reloj{accent-color:#d42a1f;width:100%;margin:0}
+aside{padding:26px 26px 0;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+#saldo{font-size:19px;line-height:1.35}
+#saldo b{font-weight:800;color:var(--rojo)}
+#barra{display:flex;height:10px;gap:2px;flex:none}
+#barra i{background:#f0c419;transition:flex-grow .2s}#barra i:nth-child(2){background:#e58f6b}#barra i:nth-child(3){background:#7f929b}
+#modos{display:flex;gap:4px;flex:none;border-bottom:2px solid var(--ink)}
+#modos button{flex:1;border:0;background:none;border-radius:4px 4px 0 0;font-weight:700;padding:0 4px}
+#modos [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#panel{overflow:auto;flex:1;padding-bottom:26px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin}
+#panel>*{flex:none}
+select,input:not([type=range]){width:100%;background:var(--bg);border:1.5px solid var(--suave);padding:0 10px;font-size:17px}
+label{color:var(--suave)}
+.nombre{font-size:clamp(34px,3.4vw,46px);font-weight:800;color:var(--rojo);overflow-wrap:anywhere}
+.fila{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.ipa{color:var(--suave);font-size:18px}
+.oir{border:1.5px solid var(--suave);background:none;padding:0 14px;min-height:44px}
+.lee{background:#f3d560;color:#12232b;padding:14px 16px;border-radius:4px;display:grid;gap:6px}
+.lee strong{font:800 22px/1.15 Alegreya,Georgia,serif}
+.lee .glosa{font-size:16px}
+h3{font-size:21px}
+.vida{list-style:none;margin:0;padding:0}
+.vida li{display:grid;grid-template-columns:3.1em minmax(0,1fr);gap:2px 10px;padding:9px 0;border-top:1px solid var(--raya)}
+.vida b{font:700 20px/1.2 Alegreya,Georgia,serif;overflow-wrap:anywhere}
+.vida time{color:var(--suave);font-variant-numeric:tabular-nums lining-nums;line-height:24px}
+.vida span{grid-column:2;font-size:16px;line-height:1.35}.vida em{color:var(--suave);font-style:normal}
+.formas{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.formas li{position:relative;display:flex;justify-content:space-between;padding:5px 10px;color:#12232b;background:var(--c);border-radius:3px;width:calc(38% + 62% * var(--p));font:700 18px Alegreya,Georgia,serif}
+.anal{display:grid;grid-template-columns:3.1em minmax(0,1fr);gap:10px;text-align:left;border:0;border-top:1px solid var(--raya);background:none;border-radius:0;padding:9px 0;width:100%;line-height:1.35;font-size:16px}
+.anal time{color:var(--suave);font-variant-numeric:lining-nums tabular-nums}
+.anal[aria-current=true]{background:#f3d560;color:#12232b;padding-inline:8px}.anal[aria-current=true] time{color:inherit}
+.anal.hito span{font-weight:700}
+.mar,.reglas{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.mar{background:var(--mar);color:#fff}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);max-width:1240px;margin:auto}
+.cols>div,form{display:grid;gap:16px;align-content:start}
+.mar label{color:#fff}
+form div{display:flex;gap:8px}form input:not([type=range]){background:#fff;color:#12232b;border-color:#fff;flex:1}
+form button{background:#f3d560;color:#12232b;border:0;font-weight:800;padding:0 18px;white-space:nowrap}
+#azar{background:none;color:#fff;border:1.5px solid #fff;justify-self:start}
+.reglas{max-width:calc(1240px + 10vw);margin:auto;display:grid;gap:14px}
+.reglas ul{list-style:none;padding:0;margin:8px 0 34px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 28px}
+.reglas li{border-top:1px solid var(--raya);padding:10px 0 14px;line-height:1.35}
+.reglas li b{display:block;font:700 19px/1.2 Alegreya,Georgia,serif}.reglas li em{color:var(--suave);font-style:normal}
+.reglas li small{font-size:15px;color:var(--rojo);display:block}
+@media(max-width:860px){
+  main{display:block;height:auto;min-height:0}
+  #atlas{height:min(140vw,82vh)}
+  aside{padding:24px 16px 0;overflow:visible}
+  #panel{overflow:visible}
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .largo{max-height:60vh;overflow:auto}
+}
+@media(max-width:480px){#tiempo{margin:0 8px 8px;gap:10px;padding-right:12px}#ano{font-size:19px}#lenguas{left:8px;top:8px;font-size:14px}#zoom{right:8px;top:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

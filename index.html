@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Nombres gastados</title>
+<meta name="claude:search" content="Mapa interactivo de una isla inventada donde los nombres de los pueblos se desgastan durante 2400 años. Se mueve el tiempo, se toca un pueblo y se lee cómo cambió su nombre, qué significaba y qué leyenda cuentan hoy. Atlas de colores vivos sobre mar azul. Simulación de lingüística histórica, toponimia, dialectos e isoglosas; generador procedural de islas y lenguas.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;0,800;1,500&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main>
+  <section id="atlas" aria-label="Mapa de la isla">
+    <canvas id="mapa" role="img" aria-label="Mapa de la isla con los nombres de sus pueblos, ríos y cumbres"></canvas>
+    <div id="lenguas" aria-live="off"></div>
+    <div id="zoom"><button id="mas" aria-label="Acercar">+</button><button id="menos" aria-label="Alejar">−</button></div>
+    <p id="aviso" role="status">Empieza a llover…</p>
+    <div id="tiempo">
+      <button id="play" aria-label="Ver pasar los años"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icono" d="M7 4l13 8-13 8z"/></svg></button>
+      <output id="ano" for="reloj">Año 2400</output>
+      <input id="reloj" type="range" min="0" max="2400" step="10" value="2400" aria-label="Año">
+    </div>
+  </section>
+  <aside>
+    <h1>La isla de los nombres gastados</h1>
+    <p id="saldo"></p>
+    <div id="barra" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div id="modos" role="group" aria-label="Qué mirar">
+      <button data-m="nombres" aria-pressed="true">Un lugar</button><button data-m="palabras" aria-pressed="false">Una palabra</button><button data-m="anales" aria-pressed="false">Los anales</button>
+    </div>
+    <div id="panel"></div>
+  </aside>
+</main>
+<section class="mar">
+  <div class="cols">
+    <div>
+      <h2>La lluvia gasta los montes, la boca gasta las palabras</h2>
+      <p>Primero llueve sobre un bloque de tierra hasta que salen valles. Luego llega gente a la desembocadura de un río y va poniendo nombres con las palabras que tiene: <em>boca del lobo</em>, <em>vado de la piedra</em>. Los nombres describen lo que hay de verdad en ese punto del mapa.</p>
+      <p>Después nadie decide nada. En algún pueblo alguien empieza a pronunciar distinto, el vecino le imita y el cambio viaja por los valles hasta que se cansa en un puerto de montaña. De ahí salen los dialectos, que son las manchas de color.</p>
+      <p>Las palabras de diario se pueden cambiar cuando quedan inservibles. Los nombres de los sitios no: sobreviven a su significado, a la moda y a la lengua entera en que se pusieron. Hacia el año mil llega otro pueblo, repite lo que oye y a veces le añade su propia palabra para «río» a un río que ya se llamaba río.</p>
+    </div>
+    <form id="nueva">
+      <h2>Otra isla</h2>
+      <label for="semilla">Escribe cualquier palabra. La misma palabra da siempre la misma isla.</label>
+      <div><input id="semilla" maxlength="30" autocomplete="off" spellcheck="false"><button>Que llueva</button></div>
+      <button type="button" id="azar">Una al azar</button>
+    </form>
+  </div>
+</section>
+<section class="reglas">
+  <h2>Los cambios son reales</h2>
+  <p>La isla solo puede cambiar de maneras en que ya ha cambiado alguna lengua del mundo.</p>
+  <ul id="reglas"></ul>
+  <h2>Lo que es mentira</h2>
+  <p>Las palabras de partida son inventadas y las dos lenguas también. No hay gramática, ni escritura que frene los cambios, ni guerras con nombre. La transcripción usa la ortografía española para que puedas leerlo todo en voz alta, que es como mejor se entiende.</p>
+</section>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

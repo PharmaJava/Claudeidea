@@ -1,0 +1,12 @@
+{
+  "name": "nombres-gastados",
+  "version": "1.0.0",
+  "description": "Una isla donde la lluvia gasta los montes y la gente gasta las palabras",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test",
+    "start": "python3 -m http.server 8000",
+    "cronica": "node cronica.js"
+  }
+}
